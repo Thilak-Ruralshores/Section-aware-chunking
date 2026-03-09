@@ -1,0 +1,5 @@
+import re
+EXHIBIT_TEXT_PATTERN = re.compile(
+    r"^(EXHIBIT|SCHEDULE|ADDENDUM)\s+[A-Z0-9IVXLC]+",
+    re.IGNORECASE
+)

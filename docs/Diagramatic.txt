@@ -1,0 +1,72 @@
+PDF
+ │
+ ▼
+PyMuPDF Layout Extraction
+ (layout_blocks)
+ │
+ ├── Bold text
+ ├── Line width
+ ├── Margins
+ ├── Page coordinates
+ │
+ ▼
+-------------------------------------------------
+|          STRUCTURAL DETECTION LAYERS           |
+-------------------------------------------------
+ │
+ ├─► Exhibit Detection (layout-based)
+ │
+ ├─► Heading Detection (non-decimal + bold)
+ │       ├─ multi-line bold merge
+ │       └─ stop at bold end
+ │
+ ├─► Section Detection (regex)
+ │       ├─ decimal sections (2.1)
+ │       ├─ subsections (2.1.1)
+ │       └─ atomic clauses (4.7.3.1)
+ │
+ ▼
+-------------------------------------------------
+|          LINEAR ORCHESTRATION PASS             |
+-------------------------------------------------
+ │
+ ├─ Split text blocks at heading anchors
+ ├─ Assign containers (heading / section)
+ ├─ Attach intro text
+ │
+ ▼
+Structured JSON Output
+
+
+Heading (1)
+│
+├── Intro Text
+│
+├── Section 1.1
+│   ├── Section Body
+│   ├── Subsection 1.1.1
+│   │   └── Atomic 1.1.1.1
+│
+├── Section 1.2
+│
+└── Heading (2)
+    ├── Intro Text
+    ├── Section 2.1
+
+Text Block
+ │
+ ├─ Is Exhibit? ──► Yes → Exhibit Container
+ │
+ ├─ Starts with NON-decimal number?
+ │       │
+ │       ├─ Next lines contain bold?
+ │       │      │
+ │       │      ├─ Yes → Collect bold-only text
+ │       │      │         (multi-line)
+ │       │      │
+ │       │      └─ Stop when bold ends
+ │       │
+ │       └─ No → Not a heading
+ │
+ └─ Continue parsing as section text
+

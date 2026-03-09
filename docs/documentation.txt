@@ -1,0 +1,183 @@
+1).Heading : Must be nondecimal followed by bold text, 
+which can continue until bold text ends even in multiple lines.
+ If a normal text appears in same line of bold text it will break in to two parts one as bold text and onather as heading intro text.
+  Headdings can be at any part of page need not be at top. 
+  Its intro or headings stops when it encounters onather heading or section or bold text stopped depends whether am in intro text or am at heading bold words. 
+  I didn't check for Article as its not in my pdf. 
+2).Exhibit X : I see Exhibit X must be at top of page but there are also cases where they are in top of page with in parah. So i made sure that its line shouldn't cover whole line width . Both of these are detected using pymupdf
+3). For sections like section 2.1 i just detect when i detect decimal number like 2.1 and it continues untill i don't encounter onather section or sub-section like 2.1.1 or atomic clauses like 4.7.3.1.
+4).For sub-section like 2.1.1 i only use this patterned decimal then following text till it doesnt' encounter onather sections Note : it takes subclauses like (a), (b) ...in it even if it encounters 
+5). For atomic clauses like 4.7.3.1 i only use this patterned decimal to detect it with follwoing text and it doesnt' stop until it doesn't encounter onather sections All these sections are based on Regex only. 
+Flow of code : I used layout_blocks which detects bold and many other things using pymupdf library. I used this for headings detection and exhibits detection. NBBut i have to say that i isolated headings by matching detected heading with already text blocks used for sections Not yet tested : I didn't test yet for Article, sections like a,b with roman numbers in it.. But i coded them...too....
+
+Reframed my words using gpt :
+
+1️⃣ Reframed & tightened rules (canonical description)
+A. Clause-Level Headings (Top-level sections)
+
+Definition
+
+A heading is detected when all of the following are true:
+
+It starts with a non-decimal number
+
+Valid: 1, 2, 10
+
+Invalid: 1.1, 2.3, 4.7.3
+
+The number is followed by bold text
+
+Bold text may span multiple consecutive lines
+
+Bold text defines the heading title
+
+Heading title ends immediately when bold text ends
+
+Even if bold ends mid-line
+
+Any remaining non-bold text on that line becomes heading intro text
+
+Headings can appear anywhere on the page
+
+Top, middle, or bottom
+
+Position on page is irrelevant
+
+Stopping conditions for heading title
+
+Next line has no bold text
+
+Bold text != full line
+
+Another heading or section begins
+
+B. Heading Intro Text
+
+Definition
+
+Intro text is the paragraph(s) that immediately follow a heading title.
+
+Rules
+
+Intro text starts:
+
+After heading title ends
+
+Even on the same line if bold breaks mid-line
+
+Intro text continues until:
+
+Another heading is detected
+
+A decimal section (2.1, 3.4.1) is detected
+
+Intro text may contain:
+
+Normal paragraphs
+
+Sentences broken across lines
+
+References and definitions
+
+C. Exhibits (EXHIBIT X)
+
+Definition
+
+An exhibit is detected using layout + spatial heuristics, not regex alone.
+
+Rules
+
+Appears near top of page
+
+May be:
+
+Centered
+
+Left-aligned
+
+Inside a paragraph
+
+Must NOT span full line width
+
+Prevents false positives inside body text
+
+Detection is driven by layout_blocks (font, margins, width)
+
+Exhibit detection overrides section/heading detection.
+
+D. Decimal Sections (2.1, 3.4, 10.2)
+
+Definition
+
+A section is detected when text starts with a decimal number.
+
+Rules
+
+Section body continues until:
+
+Another section at same or higher level appears
+
+2.2 stops 2.1
+
+3.1 stops 2.1
+
+May include:
+
+Subclauses (a), (b), (c)
+
+Inline paragraphs
+
+E. Sub-Sections (2.1.1, 3.4.5)
+
+Definition
+
+Subsections are deeper decimal patterns.
+
+Rules
+
+Detected purely via regex
+
+Continue until:
+
+Another same-level or higher section appears
+
+Do NOT stop at:
+
+(a), (b)
+
+Roman numerals
+
+Bullet points
+
+F. Atomic Clauses (4.7.3.1, 10.12.4.2)
+
+Definition
+
+Deepest legal clause level.
+
+Rules
+
+Detected only by long decimal pattern
+
+Treated as atomic containers
+
+Continue until:
+
+Another atomic or higher-level clause appears
+
+Contain:
+
+Lists
+
+Paragraphs
+
+Subpoints
+
+G. Detection Strategy (Important)
+Layer	Source
+Headings	Layout-driven (PyMuPDF bold + position)
+Exhibits	Layout-driven (width, position)
+Sections & clauses	Regex-driven (text blocks)
+Association	Headings matched back to text blocks
+
+This hybrid approach is correct and intentional.

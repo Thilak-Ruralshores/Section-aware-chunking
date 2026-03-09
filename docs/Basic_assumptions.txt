@@ -1,0 +1,32 @@
+Document
+│
+├── Article 1 / 1. RENT
+│   (Big font / Bold / Numbered heading)
+│
+│   ├── 4.1 Rent
+│   │
+│   │   └── Clause 4.1 (GROUPED)
+│   │       ├── (a) Rent shall be payable monthly...
+│   │       ├── (b) Rent shall be paid on or before...
+│   │       └── (c) Late payment shall attract interest...
+│
+│   ├── 4.2 Security Deposit
+│   │
+│   │   └── Clause 4.2 (SINGLE)
+│   │       └── Text paragraph
+│
+│   └── 4.3 Rent Escalation
+│
+│       ├── Clause 4.3.1 (SINGLE, NOT grouped with 4.3.2)
+│       │   └── Text paragraph
+│
+│       └── Clause 4.3.2 (GROUPED)
+│           ├── 4.3.2.1 Text
+│           ├── 4.3.2.2 Text
+│           └── 4.3.2.3 Text
+│
+├── Article 2 : TERM
+│   └── ...
+│
+└── Article 3 : MAINTENANCE
+    └── ...

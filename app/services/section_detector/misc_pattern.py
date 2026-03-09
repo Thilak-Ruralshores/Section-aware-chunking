@@ -1,0 +1,5 @@
+import re
+MISC_PATTERN = re.compile(
+    r"^(MISCELLANEOUS|GENERAL PROVISIONS)$",
+    re.IGNORECASE
+)
